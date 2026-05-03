@@ -121,7 +121,7 @@ export const projects: Project[] = [
       "System built to optimize a factory's financial control: income and expense tracking, reports, user management and admin modules. Includes transactional operations to guarantee accounting data consistency.",
     image: "/projects/finanzas.svg",
     repoUrl: "https://github.com/anagranada1/GestionFinancieraFabrica",
-    stack: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind"],
+    stack: ["Java"],
   },
   {
     title: "Task Management",
@@ -131,7 +131,7 @@ export const projects: Project[] = [
       "Task management application that lets you create, assign and track activities. Built as a practice of the full development flow: backend with REST APIs, reactive frontend and state management.",
     image: "/projects/tareas.svg",
     repoUrl: "https://github.com/anagranada1/ep03-gestion-de-tareas",
-    stack: ["Vue", "JavaScript", "REST API"],
+    stack: ["TypeScript", "JavaScript", "CSS"],
   },
   {
     title: "Personal Portfolio",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     longDescription:
       "CV built with Next.js 16 (App Router), TypeScript and TailwindCSS. Applies atomic design, reusable components, accessible modals and smooth animations. Deployed on Vercel.",
     image: "/projects/portfolio.svg",
-    repoUrl: "https://github.com/anagranada1",
+    repoUrl: "https://github.com/202601-Ingenieria-Web/ana-maria-granada-rodas-portafolio",
     stack: ["Next.js", "TypeScript", "Tailwind", "React"],
   },
 ];
