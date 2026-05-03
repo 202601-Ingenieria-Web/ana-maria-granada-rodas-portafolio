@@ -5,10 +5,12 @@ import Image from "next/image";
 import { ArrowRight, Coffee, Sparkles } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import { Modal } from "@/components/molecules/Modal";
-import { personalInfo } from "@/data/cv-data";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 export function ProfileSection() {
   const [open, setOpen] = useState(false);
+  const { cv, t } = useI18n();
+  const { personalInfo } = cv;
 
   return (
     <>
@@ -20,16 +22,15 @@ export function ProfileSection() {
           {/* Texto principal */}
           <div className="flex flex-col justify-center gap-5 flex-1">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent-strong inline-flex items-center gap-2">
-              <Sparkles size={14} /> Hola, soy
+              <Sparkles size={14} /> {t.profile.greeting}
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-foreground">
               {personalInfo.fullName.split(" ").slice(0, 2).join(" ")}
               <br />
-              <span className="text-accent">
-                {personalInfo.title}
-              </span>
+              <span className="text-accent">{personalInfo.title}</span>
             </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-muted">
+              <span className="text-shadow-accent-soft text-shadow-md">{personalInfo.subtitle}</span>
+              <p className="max-w-xl text-sm leading-relaxed text-muted">
               {personalInfo.shortBio}
             </p>
             <div>
@@ -38,7 +39,7 @@ export function ProfileSection() {
                 icon={<ArrowRight size={16} />}
                 onClick={() => setOpen(true)}
               >
-                Contrátame
+                {t.profile.cta}
               </Button>
             </div>
           </div>
@@ -47,7 +48,7 @@ export function ProfileSection() {
           <div className="relative shrink-0 self-stretch flex items-end justify-center md:justify-end md:-my-10 md:-mr-10 lg:-my-12 lg:-mr-12">
             <Image
               src={personalInfo.avatar}
-              alt={`Foto de ${personalInfo.fullName}`}
+              alt={`${t.profile.photoAlt} ${personalInfo.fullName}`}
               width={600}
               height={900}
               className="h-full w-auto object-contain object-bottom"
@@ -61,7 +62,7 @@ export function ProfileSection() {
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="¡Hablemos de tu proyecto!"
+        title={t.profile.modalTitle}
       >
         <div className="flex flex-col gap-5">
           <div className="flex items-start gap-4 rounded-xl bg-accent-soft p-4">
@@ -70,24 +71,32 @@ export function ProfileSection() {
             </div>
             <div>
               <h4 className="font-semibold text-foreground">
-                ¿Un café virtual?
+                {t.profile.coffeeTitle}
               </h4>
               <p className="text-xs text-muted leading-relaxed mt-1">
-                Cuéntame qué tienes en mente y armemos algo increíble juntos.
-                Respondo en menos de 24 horas.
+                {t.profile.coffeeBody}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <InfoCard label="Email" value={personalInfo.email} />
-            <InfoCard label="Ubicación" value={personalInfo.residence} />
-            <InfoCard label="Disponibilidad" value="Freelance / Tiempo completo" />
-            <InfoCard label="Idiomas" value="Español · Inglés" />
+            <InfoCard label={t.profile.labelEmail} value={personalInfo.email} />
+            <InfoCard
+              label={t.profile.labelLocation}
+              value={personalInfo.residence}
+            />
+            <InfoCard
+              label={t.profile.labelAvailability}
+              value={t.profile.availabilityValue}
+            />
+            <InfoCard
+              label={t.profile.labelLanguages}
+              value={t.profile.languagesValue}
+            />
           </div>
 
           <p className="text-xs text-center text-muted italic mt-2">
-            “La mejor forma de predecir el futuro es construirlo.” — Alan Kay
+            {t.profile.quote}
           </p>
 
           <div className="flex justify-center pt-2">
@@ -95,7 +104,7 @@ export function ProfileSection() {
               href={`mailto:${personalInfo.email}`}
               className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-medium uppercase tracking-wide text-white hover:bg-accent-strong transition-colors"
             >
-              Enviar email <ArrowRight size={14} />
+              {t.profile.sendEmail} <ArrowRight size={14} />
             </a>
           </div>
         </div>

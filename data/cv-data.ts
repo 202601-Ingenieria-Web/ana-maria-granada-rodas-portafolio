@@ -45,8 +45,7 @@ export const personalInfo = {
   fullName: "Ana María Granada Rodas",
   shortName: "Ana M. Granada",
   title: "Ingeniera de Sistemas",
-  subtitle: "Desarrolladora Full-Stack",
-  age: 23,
+  subtitle: "Estudiante y Desarrolladora de software",
   residence: "Medellín, Colombia",
   freelance: "Disponible",
   address: "Cra 52b # 85a 59",
@@ -59,7 +58,8 @@ export const personalInfo = {
 };
 
 export const contactInfo: ContactInfo[] = [
-  { label: "Edad", value: "23" },
+  { label: "Edad", value: ((new Date().getFullYear()) - 2002).toString() },
+  { label: "Años de experiencia", value: ((new Date().getFullYear()) - 2022).toString() + " años" },
   { label: "Residencia", value: "Medellín" },
   { label: "Freelance", value: "Disponible" },
   { label: "Dirección", value: "Cra 52b # 85a 59" },

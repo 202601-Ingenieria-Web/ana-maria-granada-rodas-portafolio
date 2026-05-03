@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 type ModalProps = {
   open: boolean;
@@ -11,6 +12,7 @@ type ModalProps = {
 };
 
 export function Modal({ open, onClose, title, children }: ModalProps) {
+  const { t } = useI18n();
   // Cierra el modal al presionar la tecla Escape y bloquea el scroll del body.
   useEffect(() => {
     if (!open) return;
@@ -41,7 +43,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
       {/* Overlay con desenfoque para dar profundidad. */}
       <button
         type="button"
-        aria-label="Cerrar diálogo"
+        aria-label={t.modal.closeDialog}
         onClick={onClose}
         className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
       />
@@ -58,7 +60,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={t.modal.close}
             className="flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-surface-muted hover:text-foreground transition-colors cursor-pointer"
           >
             <X size={18} />

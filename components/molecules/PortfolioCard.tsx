@@ -7,6 +7,7 @@ import { GithubIcon } from "@/components/atoms/BrandIcons";
 import { Button } from "@/components/atoms/Button";
 import { Tag } from "@/components/atoms/Tag";
 import { Modal } from "@/components/molecules/Modal";
+import { useI18n } from "@/components/providers/I18nProvider";
 import type { Project } from "@/data/cv-data";
 
 /**
@@ -15,6 +16,7 @@ import type { Project } from "@/data/cv-data";
  */
 export function PortfolioCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
 
   return (
     <>
@@ -50,7 +52,7 @@ export function PortfolioCard({ project }: { project: Project }) {
               onClick={() => setOpen(true)}
               className="!px-0 !uppercase !tracking-wider !text-accent-strong hover:!bg-transparent hover:!underline"
             >
-              Saber más
+              {t.portfolio.readMore}
             </Button>
           </div>
         </div>
@@ -74,7 +76,7 @@ export function PortfolioCard({ project }: { project: Project }) {
 
           <div>
             <h6 className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
-              Stack utilizado
+              {t.portfolio.stack}
             </h6>
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
@@ -94,7 +96,7 @@ export function PortfolioCard({ project }: { project: Project }) {
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-medium uppercase tracking-wide text-white hover:bg-black transition-colors"
               >
                 <GithubIcon size={16} />
-                Ver código
+                {t.portfolio.viewCode}
               </a>
             )}
             {project.liveUrl && (
@@ -105,7 +107,7 @@ export function PortfolioCard({ project }: { project: Project }) {
                 className="inline-flex items-center gap-2 rounded-full border border-accent px-5 py-2.5 text-xs font-medium uppercase tracking-wide text-accent-strong hover:bg-accent-soft transition-colors"
               >
                 <ExternalLink size={16} />
-                Ver demo
+                {t.portfolio.viewDemo}
               </a>
             )}
           </div>
