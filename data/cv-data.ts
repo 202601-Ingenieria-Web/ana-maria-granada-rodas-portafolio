@@ -50,7 +50,7 @@ export const personalInfo = {
   residence: "Medellín, Colombia",
   freelance: "Disponible",
   address: "Cra 52b # 85a 59",
-  email: "anagranada1@example.com",
+  email: "ana2002granada@gmail.com",
   avatar: "/profile/photo.png",
   shortBio:
     "Apasionada por el desarrollo de software, la creación de interfaces limpias y la solución de problemas reales. Disfruto convertir ideas en productos digitales con código mantenible y un buen diseño.",

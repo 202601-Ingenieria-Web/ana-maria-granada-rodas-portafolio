@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/atoms/BrandIcons";
 import { SocialIcon } from "@/components/atoms/SocialIcon";
+import { ThemeToggle } from "@/components/atoms/ThemeToggle";
 import { socialLinks, personalInfo } from "@/data/cv-data";
 
 /**
@@ -45,6 +46,10 @@ export function SocialMenu() {
         >
           <Mail size={18} strokeWidth={1.75} />
         </SocialIcon>
+
+        <span className="hidden lg:block h-px w-6 bg-border my-1" aria-hidden />
+
+        <ThemeToggle />
       </div>
     </nav>
   );

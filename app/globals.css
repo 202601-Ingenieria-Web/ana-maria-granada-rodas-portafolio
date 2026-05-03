@@ -14,6 +14,19 @@
   --accent-soft: #fff4dc;
 }
 
+/* Modo noche */
+[data-theme="dark"] {
+  --background: #0f0f10;
+  --surface: #1c1c1e;
+  --surface-muted: #232326;
+  --foreground: #f3f3f3;
+  --muted: #9aa0a6;
+  --border: #2c2c2f;
+  --accent: #f5a623;
+  --accent-strong: #ffb84d;
+  --accent-soft: #3a2d10;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -32,6 +45,17 @@ body {
   background: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Transición suave al alternar entre claro y oscuro. */
+html,
+body,
+[data-theme] *,
+[data-theme] *::before,
+[data-theme] *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
 }
 
 /* Scrollbar en el contenido central. */
